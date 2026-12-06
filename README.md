@@ -10,7 +10,7 @@ This repository is the distribution point for tested binary releases. See the
 page for downloads, version-specific installation instructions, checksums, and
 known issues.
 
-Latest: [v0.2.3 — JIT, compatibility and native media updates](https://github.com/factfinding/waydroid-loongarch64-builds/releases/tag/v0.2.3-lineage-23.2).
+Latest: [v0.3.0 — graphical installer and translator update](https://github.com/factfinding/waydroid-loongarch64-builds/releases/tag/v0.3.0-lineage-23.2).
 
 ## Current status
 
@@ -23,36 +23,42 @@ Latest: [v0.2.3 — JIT, compatibility and native media updates](https://github.
   Bridge and remains incomplete.
 - Graphics acceleration is usable, but translated applications and games may
   be slow or expose compatibility issues.
+- [waydroid-desktop](https://github.com/factfinding/waydroid-desktop) installs
+  the images and opens Android applications as desktop windows.
 
 ## Host requirements
 
 The current releases target:
 
-- AOSC OS on LoongArch64;
+- AOSC OS or Debian (forky, loong64) on LoongArch64;
 - a **4 KiB** page-size kernel with binder/binderfs support for ARM64 applications;
-- a Wayland desktop session;
-- the patched Waydroid and LXC packages linked from the release notes.
+- a Wayland desktop session (Plasma Wayland was tested; under X11 Android runs
+  in a nested Weston window and applications cannot be separate windows);
+- the patched Waydroid package, which waydroid-desktop includes.
 
-The stock AOSC LXC package used during development disabled seccomp on
-LoongArch64 and cannot be substituted for the release package unless that
-packaging difference has been fixed upstream.
+The stock AOSC LXC package now enables seccomp on LoongArch64; the separately
+built LXC package is no longer required.
 
 ## Installation
 
-Download the matched Android images and checksum file from a single release,
-then follow its release notes to obtain the host packages from their source
-repositories. An image release contains:
+Install [waydroid-desktop](https://github.com/factfinding/waydroid-desktop/releases)
+for your distribution. Its installer downloads the matched images from this
+repository's release, checks their SHA-256 and initializes Waydroid. The
+release notes also describe a manual installation or upgrade. An image release
+contains:
 
 - `system.img.zst`;
 - `vendor.img.zst`;
 - `SHA256SUMS` and `SHA256SUMS-images`;
 - source/build indexes and upstream license notices.
 
-The matching host packages are published separately with their corresponding
-source:
+The host packages are published separately with their corresponding source:
 
+- [waydroid-desktop](https://github.com/factfinding/waydroid-desktop/releases),
+  which bundles the patched Waydroid;
 - [Waydroid for LoongArch64](https://github.com/factfinding/waydroid/releases);
-- [AOSC LXC with seccomp for LoongArch64](https://github.com/factfinding/aosc-os-abbs/releases).
+- [AOSC LXC with seccomp for LoongArch64](https://github.com/factfinding/aosc-os-abbs/releases)
+  (for older AOSC systems).
 
 Do not mix Android images or host packages from different releases. Back up an
 existing Waydroid installation before replacing images.
@@ -60,7 +66,7 @@ existing Waydroid installation before replacing images.
 ## Project scope
 
 These builds are intended for testing and development. They are not official
-Waydroid, LineageOS, AOSP, AOSC, or Loongson releases.
+Waydroid, LineageOS, AOSP, AOSC, Debian or Loongson releases.
 
 ## License
 

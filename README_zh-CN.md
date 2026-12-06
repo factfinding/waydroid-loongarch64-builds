@@ -9,7 +9,7 @@ Android 16 镜像。
 [Releases](https://github.com/factfinding/waydroid-loongarch64-builds/releases)
 页面下载文件，并查看各版本对应的安装说明、校验和及已知问题。
 
-最新版本：[v0.2.3 — JIT、应用兼容与原生媒体解码更新](https://github.com/factfinding/waydroid-loongarch64-builds/releases/tag/v0.2.3-lineage-23.2)。
+最新版本：[v0.3.0 — 图形安装器与翻译器更新](https://github.com/factfinding/waydroid-loongarch64-builds/releases/tag/v0.3.0-lineage-23.2)。
 
 ## 当前状态
 
@@ -20,41 +20,47 @@ Android 16 镜像。
 - Chromium WebView 和宿主音频可以使用。
 - 可通过实验性的 Native Bridge 运行 ARM64 应用，但兼容性仍不完整。
 - 图形加速可以使用，但转译应用和游戏可能运行较慢或遇到兼容性问题。
+- [waydroid-desktop](https://github.com/factfinding/waydroid-desktop) 负责安装镜像，
+  并把 Android 应用作为桌面窗口打开。
 
 ## 宿主环境要求
 
 当前版本面向以下环境：
 
-- LoongArch64 架构的 AOSC OS；
+- LoongArch64 架构的 AOSC OS 或 Debian（forky，loong64）；
 - 支持 binder/binderfs 的 **4 KiB** 页面大小内核，以兼容 ARM64 应用；
-- Wayland 桌面会话；
-- Release 说明中链接的修订版 Waydroid 和 LXC 软件包。
+- Wayland 桌面会话（已测试 Plasma Wayland；X11 下 Android 显示在嵌套的 Weston
+  窗口里，应用不能成为独立窗口）；
+- 修订版 Waydroid 软件包，waydroid-desktop 已内置。
 
-开发期间使用的 AOSC LXC 原始软件包在 LoongArch64 上禁用了 seccomp。除非该打包
-差异已经在上游修复，否则不能用源中的原始软件包替代 Release 提供的版本。
+AOSC 稳定源的 LXC 软件包现已在 LoongArch64 上启用 seccomp，不再需要另行构建的
+LXC 软件包。
 
 ## 安装
 
-请从同一个 Release 下载配套的 Android 镜像和校验文件，再按照该版本的 Release
-说明，从相应源码仓库获取宿主软件包。镜像 Release 包含：
+按发行版安装 [waydroid-desktop](https://github.com/factfinding/waydroid-desktop/releases)。
+它的安装器从本仓库的 Release 下载配套镜像，校验 SHA-256 后初始化 Waydroid。
+手动安装或升级的步骤见各版本的 Release 说明。镜像 Release 包含：
 
 - `system.img.zst`；
 - `vendor.img.zst`；
 - `SHA256SUMS` 和 `SHA256SUMS-images`；
 - 源码/构建索引及上游许可证通知。
 
-配套宿主软件包与其对应源码分别发布于：
+宿主软件包与其对应源码分别发布于：
 
+- [waydroid-desktop](https://github.com/factfinding/waydroid-desktop/releases)，内置修订版 Waydroid；
 - [LoongArch64 Waydroid](https://github.com/factfinding/waydroid/releases)；
-- [启用 LoongArch64 seccomp 的 AOSC LXC](https://github.com/factfinding/aosc-os-abbs/releases)。
+- [启用 LoongArch64 seccomp 的 AOSC LXC](https://github.com/factfinding/aosc-os-abbs/releases)
+  （用于较旧的 AOSC 系统）。
 
 请勿混用不同 Release 的 Android 镜像或宿主软件包。替换镜像前，请备份现有的
 Waydroid 安装。
 
 ## 项目范围
 
-这些镜像仅用于测试和开发，不是 Waydroid、LineageOS、AOSP、AOSC 或龙芯的官方
-发行版本。
+这些镜像仅用于测试和开发，不是 Waydroid、LineageOS、AOSP、AOSC、Debian 或龙芯的
+官方发行版本。
 
 ## 许可证
 
