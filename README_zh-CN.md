@@ -9,16 +9,18 @@ Android 16 镜像。
 [Releases](https://github.com/factfinding/waydroid-loongarch64-builds/releases)
 页面下载文件，并查看各版本对应的安装说明、校验和及已知问题。
 
-最新版本：[v0.3.0 — 图形安装器与翻译器更新](https://github.com/factfinding/waydroid-loongarch64-builds/releases/tag/v0.3.0-lineage-23.2)。
+最新版本：[v0.4.0 — ART 编译支持与 Intel 显卡驱动](https://github.com/factfinding/waydroid-loongarch64-builds/releases/tag/v0.4.0-lineage-23.2)。
 
 ## 当前状态
 
 - Waydroid 可以启动并进入可交互的 Android 桌面。
 - 当前镜像使用 Android 16 BP4A 发布配置；Launcher3 和最近任务界面已在
   LoongArch64 测试设备上验证。
-- 支持 LoongArch64 Android 应用。
+- 支持 LoongArch64 Android 应用。ART 会把 Java/Kotlin 代码编译成 LoongArch64 机器码，
+  包括运行时编译和提前编译。
 - Chromium WebView 和宿主音频可以使用。
 - 可通过实验性的 Native Bridge 运行 ARM64 应用，但兼容性仍不完整。
+- 镜像带有 AMD 和 Intel GPU 的驱动，目前只在 AMD 上做过真机测试。
 - 图形加速可以使用，但转译应用和游戏可能运行较慢或遇到兼容性问题。
 - [waydroid-desktop](https://github.com/factfinding/waydroid-desktop) 负责安装镜像，
   并把 Android 应用作为桌面窗口打开。

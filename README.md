@@ -10,17 +10,19 @@ This repository is the distribution point for tested binary releases. See the
 page for downloads, version-specific installation instructions, checksums, and
 known issues.
 
-Latest: [v0.3.0 — graphical installer and translator update](https://github.com/factfinding/waydroid-loongarch64-builds/releases/tag/v0.3.0-lineage-23.2).
+Latest: [v0.4.0 — ART code generation and Intel GPU drivers](https://github.com/factfinding/waydroid-loongarch64-builds/releases/tag/v0.4.0-lineage-23.2).
 
 ## Current status
 
 - Waydroid boots to an interactive Android desktop.
 - Current images use the Android 16 BP4A release configuration; Launcher3 and
   the recent-apps screen have been validated on the LoongArch64 test device.
-- LoongArch64 Android applications are supported.
+- LoongArch64 Android applications are supported. ART compiles Java and Kotlin
+  code for LoongArch64, both at run time and ahead of time.
 - Chromium WebView and host audio are available.
 - ARM64 application translation is available through an experimental Native
   Bridge and remains incomplete.
+- The images drive AMD and Intel GPUs; only AMD has been tested on hardware.
 - Graphics acceleration is usable, but translated applications and games may
   be slow or expose compatibility issues.
 - [waydroid-desktop](https://github.com/factfinding/waydroid-desktop) installs
